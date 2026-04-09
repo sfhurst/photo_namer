@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Photo Namer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="startupOverlay">
+      <h2>Select photos to begin</h2>
+      <input type="file" id="startupPhotoInput" accept="image/*" multiple />
+    </div>
+
+    <div id="tabs">
+      <button data-tab="photos" class="active">Photos</button>
+      <button id="exportBtn">Export Photos</button>
+      <button data-tab="shortcuts">Text Shortcuts</button>
+    </div>
+
+    <div id="photosTab" class="tab active">
+      <div id="photoWorkspace">
+        <div id="focusedArea">
+          <img id="focusedImage" />
+          <input id="focusedRename" placeholder="Type new name…" />
+        </div>
+
+        <section id="gallery"></section>
+      </div>
+    </div>
+
+    <div id="shortcutsTab" class="tab">
+      <h2>Text Shortcuts</h2>
+      <textarea id="shortcutEditor"></textarea>
+      <button id="applyShortcutsBtn">Apply</button>
+      <button id="saveShortcutsBtn">Export JSON</button>
+      <button id="loadShortcutsBtn">Load JSON</button>
+    </div>
+
+    <!-- Load JSZip BEFORE your app.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Your app code -->
+    <script src="app.js"></script>
+  </body>
+</html>
